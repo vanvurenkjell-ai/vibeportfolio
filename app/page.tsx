@@ -3,6 +3,9 @@ import WaitlistForm from '@/components/WaitlistForm'
 import { getWaitlistCount } from '@/app/actions/waitlist'
 import ScrollReveal from '@/components/ScrollReveal'
 
+// Force dynamic rendering since we access cookies via Supabase client
+export const dynamic = 'force-dynamic'
+
 export default async function Home() {
   const waitlistCount = await getWaitlistCount()
 
