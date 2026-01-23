@@ -4,6 +4,9 @@ import { getWaitlistCount } from '@/app/actions/waitlist'
 import ScrollReveal from '@/components/ScrollReveal'
 import ComingSoonClient from './ComingSoonClient'
 
+// Force dynamic rendering since we access cookies via Supabase client
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Coming Soon - Dashboard',
   description: 'Your VibePortfolio dashboard is almost ready. See what features are coming and get early access.',

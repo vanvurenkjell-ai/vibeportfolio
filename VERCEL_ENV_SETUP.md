@@ -11,6 +11,8 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
+> **Note**: GitHub OAuth credentials are configured in the Supabase Dashboard, not as environment variables. See `GITHUB_OAUTH_SETUP.md` for OAuth configuration instructions.
+
 ## How to Set Environment Variables in Vercel
 
 1. Go to your project in Vercel Dashboard
