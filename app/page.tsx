@@ -720,9 +720,6 @@ export default async function Home() {
                 <li>
                   <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Careers</a>
                 </li>
-                <li>
-                  <Link href="/login" className="text-gray-400 hover:text-white transition-colors text-sm">Login</Link>
-                </li>
               </ul>
             </div>
 
