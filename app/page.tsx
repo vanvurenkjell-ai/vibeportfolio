@@ -438,9 +438,12 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-3 px-6 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl transition-all duration-300 text-sm sm:text-base min-h-[48px]">
-                  Get Started Free
-                </button>
+                <a
+                  href="#hero"
+                  className="w-full py-3 px-6 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl transition-all duration-300 text-sm sm:text-base min-h-[48px] flex items-center justify-center"
+                >
+                  Join Waitlist
+                </a>
               </div>
             </ScrollReveal>
 
@@ -457,7 +460,7 @@ export default async function Home() {
                   <p className="text-gray-400 text-xs sm:text-sm">For serious builders</p>
                 </div>
                 <div className="mb-4 sm:mb-6">
-                  <span className="text-4xl sm:text-5xl font-bold text-white">$19</span>
+                  <span className="text-4xl sm:text-5xl font-bold text-white">$5</span>
                   <span className="text-gray-400 ml-2 text-sm sm:text-base">/month</span>
                 </div>
                 <ul className="space-y-3 sm:space-y-4 mb-6 sm:mb-8 flex-grow">
@@ -478,9 +481,12 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-3 px-6 bg-gradient-to-r from-vibe-500 to-electric-500 hover:from-vibe-600 hover:to-electric-600 text-white font-medium rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-vibe-500/25 text-sm sm:text-base min-h-[48px]">
+                <a
+                  href="#hero"
+                  className="w-full py-3 px-6 bg-gradient-to-r from-vibe-500 to-electric-500 hover:from-vibe-600 hover:to-electric-600 text-white font-medium rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-vibe-500/25 text-sm sm:text-base min-h-[48px] flex items-center justify-center"
+                >
                   Join Waitlist
-                </button>
+                </a>
               </div>
             </ScrollReveal>
 
@@ -492,7 +498,7 @@ export default async function Home() {
                   <p className="text-gray-400 text-xs sm:text-sm">For teams & agencies</p>
                 </div>
                 <div className="mb-4 sm:mb-6">
-                  <span className="text-4xl sm:text-5xl font-bold text-white">$49</span>
+                  <span className="text-4xl sm:text-5xl font-bold text-white">$15</span>
                   <span className="text-gray-400 ml-2 text-sm sm:text-base">/month</span>
                 </div>
                 <ul className="space-y-3 sm:space-y-4 mb-6 sm:mb-8 flex-grow">
@@ -513,9 +519,12 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-3 px-6 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl transition-all duration-300 text-sm sm:text-base min-h-[48px]">
-                  Contact Sales
-                </button>
+                <a
+                  href="#hero"
+                  className="w-full py-3 px-6 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl transition-all duration-300 text-sm sm:text-base min-h-[48px] flex items-center justify-center"
+                >
+                  Join Waitlist
+                </a>
               </div>
             </ScrollReveal>
           </div>
