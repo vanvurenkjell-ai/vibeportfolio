@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase-server'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -69,6 +69,11 @@ export default async function PortfolioPage({ params }: Props) {
   // Check if current user owns this portfolio
   const { data: { user } } = await supabase.auth.getUser()
   const isOwner = user?.id === profile.id
+
+  // Portfolio is under construction - redirect owners to coming soon page
+  if (isOwner) {
+    redirect('/coming-soon')
+  }
 
   return (
     <main className="min-h-screen">

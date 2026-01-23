@@ -12,6 +12,9 @@ export default async function DashboardPage() {
     redirect('/login')
   }
 
+  // Dashboard is under construction - redirect to coming soon page
+  redirect('/coming-soon')
+
   const [profileResult, projectsResult] = await Promise.all([
     supabase
       .from('profiles')

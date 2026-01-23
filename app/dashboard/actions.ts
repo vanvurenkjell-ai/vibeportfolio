@@ -121,6 +121,158 @@ export async function createProject(formData: FormData) {
   return { success: true, project }
 }
 
+export async function updateProject(projectId: string, formData: FormData) {
+  const supabase = await createClient()
+
+  // Get current user
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    console.error('Auth error:', authError)
+    return { error: 'You must be logged in to update a project' }
+  }
+
+  // Get the project to verify ownership
+  const { data: existingProject } = await supabase
+    .from('projects')
+    .select('user_id, thumbnail_url')
+    .eq('id', projectId)
+    .single()
+
+  if (!existingProject) {
+    return { error: 'Project not found' }
+  }
+
+  if (existingProject.user_id !== user.id) {
+    return { error: 'You can only edit your own projects' }
+  }
+
+  // Extract form data
+  const title = formData.get('title') as string
+  const description = formData.get('description') as string
+  const demoUrl = formData.get('demo_url') as string
+  const githubUrl = formData.get('github_url') as string
+  const builtInDays = formData.get('built_in_days') as string
+  const techStackJson = formData.get('tech_stack') as string
+  const thumbnail = formData.get('thumbnail') as File | null
+  const keepExistingImage = formData.get('keep_existing_image') === 'true'
+  const existingThumbnailUrl = formData.get('existing_thumbnail_url') as string
+
+  // Validate required fields
+  if (!title?.trim()) {
+    return { error: 'Title is required' }
+  }
+  if (!description?.trim()) {
+    return { error: 'Description is required' }
+  }
+
+  // Parse tech stack
+  let techStack: string[] = []
+  try {
+    techStack = techStackJson ? JSON.parse(techStackJson) : []
+  } catch {
+    techStack = []
+  }
+
+  // Handle thumbnail
+  let thumbnailUrl: string | null = null
+
+  if (keepExistingImage) {
+    // Keep the existing thumbnail
+    thumbnailUrl = existingProject.thumbnail_url
+  } else if (thumbnail && thumbnail.size > 0 && thumbnail.name) {
+    // Upload new thumbnail
+    try {
+      const timestamp = Date.now()
+      const sanitizedName = thumbnail.name.replace(/[^a-zA-Z0-9.-]/g, '_')
+      const fileName = `${user.id}/${timestamp}-${sanitizedName}`
+
+      console.log('Uploading new thumbnail:', {
+        fileName,
+        size: thumbnail.size,
+        type: thumbnail.type,
+      })
+
+      const arrayBuffer = await thumbnail.arrayBuffer()
+      const buffer = Buffer.from(arrayBuffer)
+
+      const { data: uploadData, error: uploadError } = await supabase.storage
+        .from('project-thumbnails')
+        .upload(fileName, buffer, {
+          contentType: thumbnail.type,
+          cacheControl: '3600',
+          upsert: false,
+        })
+
+      if (uploadError) {
+        console.error('Storage upload error:', uploadError)
+        return {
+          error: `Failed to upload image: ${uploadError.message}`
+        }
+      }
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from('project-thumbnails')
+        .getPublicUrl(uploadData.path)
+
+      thumbnailUrl = urlData.publicUrl
+
+      // Delete old thumbnail if it exists and is different
+      if (existingProject.thumbnail_url) {
+        const oldPath = existingProject.thumbnail_url.split('/project-thumbnails/')[1]
+        if (oldPath) {
+          console.log('Deleting old thumbnail:', oldPath)
+          await supabase.storage.from('project-thumbnails').remove([oldPath])
+        }
+      }
+    } catch (err) {
+      console.error('File processing error:', err)
+      return {
+        error: `Failed to process image: ${err instanceof Error ? err.message : 'Unknown error'}`
+      }
+    }
+  } else {
+    // User removed the image (thumbnailUrl stays null)
+    // Delete old thumbnail if it existed
+    if (existingProject.thumbnail_url) {
+      const oldPath = existingProject.thumbnail_url.split('/project-thumbnails/')[1]
+      if (oldPath) {
+        console.log('Deleting removed thumbnail:', oldPath)
+        await supabase.storage.from('project-thumbnails').remove([oldPath])
+      }
+    }
+  }
+
+  // Update project
+  const { data: project, error: updateError } = await supabase
+    .from('projects')
+    .update({
+      title: title.trim(),
+      description: description.trim(),
+      demo_url: demoUrl?.trim() || null,
+      github_url: githubUrl?.trim() || null,
+      thumbnail_url: thumbnailUrl,
+      built_in_days: builtInDays ? parseInt(builtInDays) : null,
+      tech_stack: techStack,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', projectId)
+    .select()
+    .single()
+
+  if (updateError) {
+    console.error('Update error:', updateError)
+    return { error: 'Failed to update project. Please try again.' }
+  }
+
+  revalidatePath('/dashboard')
+  revalidatePath(`/[username]`)
+  revalidatePath(`/[username]/[projectId]`)
+
+  return { success: true, project }
+}
+
 export async function deleteProject(projectId: string) {
   const supabase = await createClient()
 

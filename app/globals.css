@@ -50,10 +50,36 @@
   --color-neon-900: #14532d;
 }
 
+/* Dark mode (default) */
 :root {
   --foreground-rgb: 255, 255, 255;
+  --foreground-secondary-rgb: 156, 163, 175;
+  --foreground-muted-rgb: 107, 114, 128;
   --background-start-rgb: 10, 10, 20;
   --background-end-rgb: 20, 10, 40;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-bg-hover: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --nav-bg: rgba(0, 0, 0, 0.5);
+  --dropdown-bg: rgb(17, 24, 39);
+  --modal-bg: rgb(17, 24, 39);
+}
+
+/* Light mode */
+.light {
+  --foreground-rgb: 17, 24, 39;
+  --foreground-secondary-rgb: 75, 85, 99;
+  --foreground-muted-rgb: 107, 114, 128;
+  --background-start-rgb: 249, 250, 251;
+  --background-end-rgb: 243, 244, 246;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-bg-hover: rgba(255, 255, 255, 0.95);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --dropdown-bg: rgb(255, 255, 255);
+  --modal-bg: rgb(255, 255, 255);
 }
 
 body {
@@ -64,6 +90,140 @@ body {
     rgb(var(--background-end-rgb))
   );
   min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode specific overrides */
+.light .bg-black\/50 {
+  background-color: var(--nav-bg);
+}
+
+.light .bg-black\/80 {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.light .bg-gray-900 {
+  background-color: var(--modal-bg);
+}
+
+.light .bg-white\/5,
+.light .bg-white\/\[0\.03\],
+.light .bg-white\/\[0\.02\] {
+  background-color: var(--card-bg);
+}
+
+.light .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.light .bg-white\/20 {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.light .border-white\/10,
+.light .border-white\/5 {
+  border-color: var(--card-border);
+}
+
+.light .text-white {
+  color: rgb(var(--foreground-rgb));
+}
+
+.light .text-gray-300 {
+  color: rgb(var(--foreground-secondary-rgb));
+}
+
+.light .text-gray-400 {
+  color: rgb(var(--foreground-secondary-rgb));
+}
+
+.light .text-gray-500 {
+  color: rgb(var(--foreground-muted-rgb));
+}
+
+.light .text-gray-600 {
+  color: rgb(var(--foreground-muted-rgb));
+}
+
+.light .placeholder-gray-500::placeholder {
+  color: rgb(var(--foreground-muted-rgb));
+}
+
+/* Light mode input styles */
+.light input,
+.light textarea,
+.light select {
+  background-color: var(--input-bg);
+  border-color: var(--card-border);
+  color: rgb(var(--foreground-rgb));
+}
+
+.light input:focus,
+.light textarea:focus,
+.light select:focus {
+  border-color: var(--color-vibe-500);
+}
+
+/* Light mode dropdown */
+.light .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Light mode cards with subtle shadows */
+.light .rounded-2xl,
+.light .rounded-xl {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Keep vibrant button colors in light mode */
+.light .bg-vibe-500 {
+  background-color: var(--color-vibe-500);
+  color: white;
+}
+
+.light .bg-electric-500 {
+  background-color: var(--color-electric-500);
+  color: white;
+}
+
+.light .bg-neon-500 {
+  background-color: var(--color-neon-500);
+  color: white;
+}
+
+/* Light mode text gradient adjustment */
+.light .text-gradient {
+  background-image: linear-gradient(to right, var(--color-vibe-600), var(--color-electric-600), var(--color-cyber-600));
+}
+
+/* Light mode glow effect */
+.light .glow {
+  text-shadow: 0 0 20px rgba(217, 70, 239, 0.3),
+               0 0 40px rgba(59, 130, 246, 0.2);
+}
+
+/* Light mode subtle background effects */
+.light .bg-vibe-500\/10,
+.light .bg-vibe-500\/20 {
+  background-color: rgba(217, 70, 239, 0.1);
+}
+
+.light .bg-electric-500\/10,
+.light .bg-electric-500\/20 {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.light .bg-cyber-500\/10,
+.light .bg-cyber-500\/20 {
+  background-color: rgba(6, 182, 212, 0.1);
+}
+
+/* Light mode blur effects */
+.light .blur-3xl,
+.light .blur-\[120px\],
+.light .blur-\[100px\],
+.light .blur-\[150px\] {
+  opacity: 0.3;
 }
 
 @utility text-gradient {
@@ -106,5 +266,70 @@ body {
   50% {
     opacity: 0.5;
     transform: scale(1.05);
+  }
+}
+
+/* Float animation for hero cards */
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+/* Skeleton loading animation */
+@utility animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

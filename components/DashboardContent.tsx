@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import CreateProjectModal from './CreateProjectModal'
-import QuickUpdateModal from './QuickUpdateModal'
+import EditProjectModal from './EditProjectModal'
 import type { Profile, Project } from '@/lib/types/database'
 
 type Props = {
@@ -13,8 +13,8 @@ type Props = {
 }
 
 export default function DashboardContent({ profile, projects, email }: Props) {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [updateProject, setUpdateProject] = useState<Project | null>(null)
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+  const [editingProject, setEditingProject] = useState<Project | null>(null)
   const router = useRouter()
 
   const handleSuccess = () => {
@@ -53,7 +53,7 @@ export default function DashboardContent({ profile, projects, email }: Props) {
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
           <h2 className="text-xl font-semibold text-white mb-4">Your Projects</h2>
           <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={() => setIsCreateModalOpen(true)}
                 className="bg-vibe-500 hover:bg-vibe-600 text-white font-medium py-2.5 px-5 rounded-xl text-sm transition-colors flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,7 +79,7 @@ export default function DashboardContent({ profile, projects, email }: Props) {
               Start showcasing your vibe-coded creations. Add your first project and share it with the world.
             </p>
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => setIsCreateModalOpen(true)}
               className="inline-flex items-center gap-2 px-6 py-3 bg-vibe-500 hover:bg-vibe-600 text-white font-medium rounded-xl transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,7 +94,7 @@ export default function DashboardContent({ profile, projects, email }: Props) {
               <ProjectCard
                 key={project.id}
                 project={project}
-                onAddUpdate={() => setUpdateProject(project)}
+                onEdit={() => setEditingProject(project)}
               />
             ))}
           </div>
@@ -102,14 +102,14 @@ export default function DashboardContent({ profile, projects, email }: Props) {
       </div>
 
       <CreateProjectModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
         onSuccess={handleSuccess}
       />
 
-      <QuickUpdateModal
-        project={updateProject}
-        onClose={() => setUpdateProject(null)}
+      <EditProjectModal
+        project={editingProject}
+        onClose={() => setEditingProject(null)}
         onSuccess={handleSuccess}
       />
     </>
@@ -118,18 +118,18 @@ export default function DashboardContent({ profile, projects, email }: Props) {
 
 function ProjectCard({
   project,
-  onAddUpdate,
+  onEdit,
 }: {
   project: Project
-  onAddUpdate: () => void
+  onEdit: () => void
 }) {
   return (
     <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-vibe-500/50 transition-colors group relative">
-      {/* Quick Update Button */}
+      {/* Edit Button */}
       <button
-        onClick={onAddUpdate}
+        onClick={onEdit}
         className="absolute top-3 right-3 z-10 p-2 bg-black/60 hover:bg-vibe-500 backdrop-blur-sm rounded-lg text-gray-300 hover:text-white transition-all opacity-0 group-hover:opacity-100"
-        title="Add timeline update"
+        title="Edit project"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
